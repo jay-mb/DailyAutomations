@@ -97,7 +97,7 @@ wheels = [
 [[package]]
 name = "jira-automation"
 version = "0.1.0"
-source = { git = "https://github.com/jay-mb/jira_automation.git#c519ef2440518aee7bc6035edf2bbccf308d2237" }
+source = { git = "https://github.com/jay-mb/jira_automation.git#dd90005124f038732f1f72337f633a064a6460f3" }
 dependencies = [
     { name = "pyyaml" },
     { name = "requests" },
