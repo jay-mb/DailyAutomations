@@ -33,8 +33,8 @@ did — it sat untouched for a while before becoming `jira_sync`:
 |---|---|
 | `jira-api-obsidian-automation.md` | ✅ Active — built as `jira_sync` (this repo) |
 | `bi-directional-jira-sync.md` | 🟡 Backlog — write-back (Obsidian → Jira), deliberately deferred, needs a safety/dry-run mechanism |
-| `weekly-review-dataview.md` | 🟡 Backlog — needs the Dataview plugin installed first |
-| `context-aware-task-views.md` | 🟡 Backlog — same Dataview dependency |
+| `weekly-review-dataview.md` | 🟡 Backlog — Dataview installed, queries drafted in `Weekly Review.md`, remaining steps open |
+| `context-aware-task-views.md` | 🟡 Backlog — untagged view works today; tag-filtered view needs tags adopted |
 | `personal-vault-heatlh-check.md` | 🟡 Backlog — monthly vault audit ritual |
 | `scratchpad-workbench-note-structure.md` | 🟡 Backlog |
 | `git-based-vault-automation.md` | 🟡 Backlog |

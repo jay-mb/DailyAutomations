@@ -40,8 +40,10 @@ uv run -q python -m scripts.run_task <task_name>  # run one
   filesystem and would either error (no token secret) or write into a container that's
   discarded on job exit either way. Real scheduling for these two happens locally via
   `launchd` (see `daily/launchd/`), not GitHub Actions.
-- **`jira_sync` writes a new dated file per run** (`Jira Digest {date}.md`), it does not
-  update a previous day's file in place, and nothing reads back from Obsidian — checking a
+- **`jira_sync` writes a single evolving file**, `Jira Digest.md`, replaced in place each
+  run (not one per day) — it's meant to be read like a daily briefing, not an archive.
+  `format_markdown_digest` stamps a "Last synced" timestamp in the content itself since the
+  filename no longer carries the date. Nothing reads back from Obsidian either — checking a
   `- [ ]` box in the note has no effect on the Jira issue. Status changes still happen by
   clicking through to the `browse/{KEY}` link the digest includes.
 - **`.python-version` pins `3.12.7`**, not the `>=3.11` in `pyproject.toml` — this machine
