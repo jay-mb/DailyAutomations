@@ -9,6 +9,7 @@ dependencies = [
   "rich>=13.7",
   "python-dotenv>=1.0.1",
   "requests>=2.31",
+  "jira-automation @ git+https://github.com/jay-mb/jira_automation.git",
 ]
 
 [tool.uv]

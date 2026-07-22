@@ -28,21 +28,6 @@ def get_gmail_config() -> GmailConfig:
 
 
 @dataclass
-class JiraConfig:
-    base_url: Optional[str]
-    email: Optional[str]
-    api_token: Optional[str]
-
-
-def get_jira_config() -> JiraConfig:
-    return JiraConfig(
-        base_url=env_str("JIRA_BASE_URL"),
-        email=env_str("JIRA_EMAIL"),
-        api_token=env_str("JIRA_API_TOKEN"),
-    )
-
-
-@dataclass
 class MongoConfig:
     uri: Optional[str]
     database: Optional[str]
