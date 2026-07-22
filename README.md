@@ -1,7 +1,9 @@
 # Daily Automations
 
 All automation code lives under `daily/` — see [`daily/README.md`](daily/README.md) for the
-full quickstart, task layout, and how to add a new task.
+full quickstart, task layout, and how to add a new task. See [`ROADMAP.md`](ROADMAP.md) for
+what's actually built vs. still an idea, and [`CLAUDE.md`](CLAUDE.md) for non-obvious
+architecture facts.
 
 ```bash
 cd daily

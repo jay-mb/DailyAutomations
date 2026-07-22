@@ -25,4 +25,8 @@ jobs:
         uses: astral-sh/setup-uv@v3
       - name: Run tasks
         run: |
-          uv run -q python -m scripts.run_task --list | xargs -I{} uv run -q python -m scripts.run_task {}
+          # jira_sync/monday_reset write into a local Obsidian vault path that only exists on
+          # Jared's Mac -- they're scheduled locally via launchd instead, not here.
+          uv run -q python -m scripts.run_task --list \
+            | grep -vE '^(jira_sync|monday_reset)$' \
+            | xargs -I{} uv run -q python -m scripts.run_task {}
