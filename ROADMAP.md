@@ -6,19 +6,17 @@
   with a `main()`, runs it via `uv run -q python -m scripts.run_task <name>`.
 - **`jira_sync`** — the only task with a real implementation right now. Pulls issues
   assigned to you from a configured Jira instance (via the separate `jira_automation`
-  library) and writes a Markdown digest into an Obsidian vault's `Inbox/`. Scheduled
+  library) and writes/replaces a single `Jira Digest.md` in an Obsidian vault's `Inbox/` —
+  a daily briefing you read and refresh, not an archive of dated snapshots. Scheduled
   weekday mornings via `launchd` (`daily/launchd/`) for the `personal` profile; excluded
-  from the GitHub Actions cron since it needs a local filesystem path.
+  from the GitHub Actions cron since it needs a local filesystem path. Envisioned direction:
+  merge with `gmail_digest` (still a stub) into one combined start-of-day briefing.
 - **Everything else in `src/automations/tasks/`** (`gmail_digest`, `monday_reset`,
   `surf_report`, `vino_cellar_backup`, `clean_downloads`) is still a stub — logs what it
   would do, no real integration yet.
 
 ## Open decisions on `jira_sync`
 
-- **Dated file per run vs. one evolving note.** Currently every run writes a new
-  `Jira Digest {date}.md`; nothing consolidates across days. Worth revisiting once/if
-  Dataview queries (see below) want to aggregate across them — that's actually a reason to
-  *keep* dated files rather than collapse to one note.
 - **`work` profile is still a placeholder** in `~/.config/jira_automation/profiles.yaml` —
   blocked on being on a work machine, plus confirming the employer allows personal Jira API
   tokens at all (some orgs restrict to OAuth/Connect apps only).

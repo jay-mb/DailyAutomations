@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-from datetime import date
 from pathlib import Path
 
 from jira_api.client import JiraClient
@@ -31,7 +30,9 @@ def main(profile: str | None = None) -> str:
     client = JiraClient.from_profile(prof)
     digest = format_markdown_digest(client.get_my_issues(), prof.base_url)
 
-    out = Path(prof.vault_inbox_path) / f"Jira Digest {date.today().isoformat()}.md"
+    # A single evolving file, not one per day -- read daily like an inbox/briefing,
+    # not an archive of past snapshots.
+    out = Path(prof.vault_inbox_path) / "Jira Digest.md"
     out.write_text(digest)
 
     msg = f"Wrote Jira digest ({profile_name}) to {out}"
